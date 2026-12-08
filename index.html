@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <title>Boxing Reaction Trainer</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="eyebrow">BOXING TRAINING TOOL</div>
+      <h1>Reaction Trainer</h1>
+      <p>랜덤한 공격 신호에 반응해 움직여 보세요.</p>
+    </header>
+
+    <section class="panel settings">
+      <div class="field">
+        <div class="field-heading"><label for="bpm">BPM</label><output id="bpmValue">120</output></div>
+        <input id="bpm" type="range" min="60" max="200" value="120">
+        <div class="range-labels"><span>60</span><span>200</span></div>
+      </div>
+      <div class="field">
+        <label for="roundMinutes">라운드 시간</label>
+        <select id="roundMinutes">
+          <option value="0">무제한</option>
+          <option value="1">1분</option>
+          <option value="2">2분</option>
+          <option value="3" selected>3분</option>
+          <option value="5">5분</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="restSeconds">라운드 휴식</label>
+        <select id="restSeconds">
+          <option value="0">없음</option>
+          <option value="30" selected>30초</option>
+          <option value="60">60초</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="panel workout">
+      <div class="status-row">
+        <span id="phase" class="phase">READY</span>
+        <span id="roundLabel">ROUND 1</span>
+      </div>
+      <div id="clock" class="clock">03:00</div>
+      <div id="beatDisplay" class="beats" aria-label="4박자 표시">
+        <span class="beat active">1</span><span class="beat">2</span><span class="beat">3</span><span class="beat">4</span>
+      </div>
+      <div id="signal" class="signal" aria-live="polite">준비되면 시작하세요</div>
+      <div class="controls">
+        <button id="startButton" class="primary">시작</button>
+        <button id="pauseButton" disabled>일시정지</button>
+        <button id="stopButton" class="quiet" disabled>종료</button>
+      </div>
+      <p class="hint">소리가 나면 상대의 공격이라고 생각하고 자유롭게 대응하세요.</p>
+    </section>
+    <footer>설정은 이 기기의 브라우저에 저장됩니다. 소리 재생을 위해 시작 버튼을 눌러주세요.</footer>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
